@@ -37,7 +37,7 @@
 
 ## Installation
 
-1. Download the latest `HTMLReport.yxi` package from the [Releases](https://github.com/Akaizoku/alteryx-html-report/releases) page.
+1. Download the latest `HTMLReport_v<version>.yxi` package from the [Releases](https://github.com/Akaizoku/alteryx-html-report/releases) page.
 2. Double-click the `.yxi` file to open it with **Alteryx Designer Desktop** (2024.1+ with AMP Engine enabled) and follow the installer prompts.
 3. Once installed, **HTML Report** appears in the **Laboratory** tool category.
 
@@ -151,7 +151,7 @@ npm start --prefix .\ui\HTMLReport
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Resources\Build-YXI.ps1 -Version "1.0.0"
 ```
 
-The build script runs the Python unit tests, builds the production React UI bundle, packages the tool via `ayx_plugin_cli`, prunes unnecessary files, bundles localised sample workflows, and verifies the resulting `HTMLReport.yxi` archive using [Resources/Test-YXI.ps1](Resources/Test-YXI.ps1).
+The build script runs the Python unit tests, builds the production React UI bundle, packages the tool via `ayx_plugin_cli`, prunes unnecessary files, bundles localised sample workflows, and verifies the resulting `HTMLReport_v<version>.yxi` archive using [Resources/Test-YXI.ps1](Resources/Test-YXI.ps1).
 
 GitHub Releases are automated via [.github/workflows/release.yml](.github/workflows/release.yml) when pushing a semantic version tag (`v*`) or triggering the workflow manually.
 

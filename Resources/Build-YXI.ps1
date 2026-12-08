@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Tests, builds, prunes, packages, and verifies the HTMLReport.yxi Tool Installer.
+    Tests, builds, prunes, packages, and verifies the HTMLReport_v<Version>.yxi Tool Installer.
 #>
 [CmdletBinding()]
 param (
@@ -18,8 +18,8 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $PackageName  = "HTML Report"
-$YxiFileName  = "HTMLReport.yxi"
 $ToolName     = "HTMLReport"
+$YxiFileName  = "${ToolName}_v${Version}.yxi"
 $ExampleName  = "HTML Report Example Workflow.yxmd"
 $CategoryName = "Laboratory"
 $Author       = "Florian CARRIER"
