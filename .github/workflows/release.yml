@@ -1,0 +1,81 @@
+name: Release YXI Package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Semantic version (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "ui/HTMLReport/package-lock.json"
+
+      - name: Install Python build and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ayx-python-sdk==2.6.1 ayx-plugin-cli==1.4.0 click==8.1.7 pytest
+          python -m pip install -r backend/requirements-thirdparty.txt
+          python -m pip install -e backend
+
+      - name: Install UI dependencies
+        run: npm ci --prefix .\ui\HTMLReport
+
+      - name: Build and verify YXI package
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $version = "${{ inputs.version }}".TrimStart("v")
+          } else {
+            $version = "${{ github.ref_name }}".TrimStart("v")
+          }
+          .\Resources\Build-YXI.ps1 -Version $version -PythonPath (Get-Command python).Source
+          $yxi = Get-ChildItem -Path . -Filter "*.yxi" | Select-Object -First 1
+          if (-not $yxi) { throw "No .yxi package was generated." }
+          "YXI_PATH=$($yxi.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Upload YXI workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HTMLReport-yxi
+          path: "*.yxi"
+
+      - name: Create or update GitHub Release with YXI
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag "$env:YXI_PATH" --clobber
+          } else {
+            gh release create $tag "$env:YXI_PATH" `
+              --title "HTML Report $tag" `
+              --generate-notes
+          }

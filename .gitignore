@@ -1,0 +1,32 @@
+# Built installers and staging
+*.yxi
+YXI/
+build/
+dist/
+main.pyz
+
+# Alteryx SDK CLI & tool caches
+.ayx_cli.cache/
+.tool-temp/
+
+# Python environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pytest-cache-files-*/
+
+# Node / UI
+node_modules/
+.npm-cache/
+
+# Backups & workflow test outputs
+*.bak
+**/Output/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+

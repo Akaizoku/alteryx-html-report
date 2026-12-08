@@ -1,0 +1,7 @@
+{
+    "version": "3.13",
+    "entry_point": "HTMLReport_1_0_0\\main.pyz",
+    "tool_package": "ayx_plugins",
+    "tool_name": "HTMLReport",
+    "additional_pythonpaths": []
+}

@@ -1,0 +1,58 @@
+{
+    "name":  "HTML Report",
+    "tool_category":  "Laboratory",
+    "package_icon_path":  "Resources\\icon.png",
+    "author":  "Florian CARRIER",
+    "company":  "Alteryx",
+    "copyright":  "2026",
+    "description":  "Serialise any Alteryx data stream to safe, type-aware JSON and generate interactive offline HTML reports using a custom template or the built-in Alteryx-branded executive report.",
+    "ayx_cli_version":  "1.4.0",
+    "backend_language":  "python",
+    "backend_language_settings":  {
+                                      "python_version":  "3.13",
+                                      "requirements_local_path":  "backend\\requirements-local.txt",
+                                      "requirements_thirdparty_path":  "backend\\requirements-thirdparty.txt"
+                                  },
+    "tools":  {
+                  "HTMLReport":  {
+                                     "backend":  {
+                                                     "tool_module":  "ayx_plugins",
+                                                     "tool_class_name":  "HTMLReport"
+                                                 },
+                                     "ui":  {
+
+                                            },
+                                     "configuration":  {
+                                                           "long_name":  "HTML Report",
+                                                           "description":  "Serialise any incoming data stream to safe, type-aware JSON, write an HTML report using a custom template or the built-in interactive report, optionally split by group, and log clickable report links.",
+                                                           "version":  "1.0.0",
+                                                           "search_tags":  [
+                                                                               "html",
+                                                                               "report",
+                                                                               "reporting",
+                                                                               "json",
+                                                                               "dashboard",
+                                                                               "template",
+                                                                               "executive",
+                                                                               "export",
+                                                                               "render"
+                                                                           ],
+                                                           "help_url":  "https://github.com/Akaizoku/alteryx-html-report",
+                                                           "icon_path":  "Resources\\icon.png",
+                                                           "input_anchors":  {
+                                                                                 "Input":  {
+                                                                                               "label":  "",
+                                                                                               "allow_multiple":  false,
+                                                                                               "optional":  true
+                                                                                           }
+                                                                             },
+                                                           "output_anchors":  {
+
+                                                                              },
+                                                           "dcm_namespace":  "",
+                                                           "writes_output_data":  true
+                                                       }
+                                 }
+              },
+    "tool_version":  "1.0.0"
+}

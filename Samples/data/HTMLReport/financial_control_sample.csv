@@ -1,0 +1,11 @@
+Entity,Region,Account,Category,Booked_Amount,Counterparty_Amount,Variance,Status,As_Of_Date
+UK01,EMEA,4010-IC,Intercompany Services,145200.00,145200.00,0.00,Matched,2026-03-31
+DE02,EMEA,4010-IC,Intercompany Services,98450.50,97950.50,500.00,Variance,2026-03-31
+FR03,EMEA,4020-ROY,Royalty Recharges,64100.00,64100.00,0.00,Matched,2026-03-31
+NL04,EMEA,4030-IT,Shared IT Allocation,52300.75,52300.75,0.00,Matched,2026-03-31
+US01,AMER,4010-IC,Intercompany Services,218900.00,217400.00,1500.00,Variance,2026-03-31
+US02,AMER,4020-ROY,Royalty Recharges,112000.00,112000.00,0.00,Matched,2026-03-31
+CA01,AMER,4030-IT,Shared IT Allocation,47850.25,47850.25,0.00,Matched,2026-03-31
+SG01,APAC,4010-IC,Intercompany Services,89300.00,89300.00,0.00,Matched,2026-03-31
+JP01,APAC,4020-ROY,Royalty Recharges,73600.00,74100.00,-500.00,Variance,2026-03-31
+AU01,APAC,4030-IT,Shared IT Allocation,38900.00,38900.00,0.00,Matched,2026-03-31

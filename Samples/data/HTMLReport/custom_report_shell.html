@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{REPORT_TITLE}}</title>
+<style>
+  :root {
+    --snow: #FFFFFF;
+    --dove: #F4F5F7;
+    --slate: #1E1E1E;
+    --muted: #5F6672;
+    --border: #E5E7EB;
+    --ocean: #006FE5;
+    --emerald: #008A5E;
+    --emerald-bg: #E6F7F0;
+    --amber: #B45309;
+    --amber-bg: #FEF3C7;
+    --crimson: #B91C1C;
+    --sunrise: linear-gradient(45deg, #FFC500 0%, #F569FF 100%);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: var(--dove);
+    color: var(--slate);
+    -webkit-font-smoothing: antialiased;
+  }
+  .bar { height: 4px; background: var(--sunrise); }
+  header {
+    background: var(--slate);
+    color: var(--snow);
+    padding: 28px 32px;
+  }
+  .header-inner { max-width: 1200px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #FFC500;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+  .meta { margin-top: 8px; font-size: 13px; color: #C7CDD6; }
+  main { max-width: 1200px; margin: 24px auto 40px; padding: 0 24px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--snow);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    border-top: 3px solid var(--ocean);
+  }
+  .kpi-card.accent-emerald { border-top-color: var(--emerald); }
+  .kpi-card.accent-amber { border-top-color: #F59E0B; }
+  .kpi-card.accent-slate { border-top-color: var(--slate); }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--slate);
+    line-height: 1.15;
+  }
+  .kpi-value.positive { color: var(--emerald); }
+  .kpi-value.warning { color: var(--amber); }
+  .kpi-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .card {
+    background: var(--snow);
+    border-radius: 10px;
+    padding: 20px 24px 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--slate); }
+  .card-note { font-size: 12px; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th {
+    background: #F9FAFB;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr:hover { background: #F7FAFF; }
+  th.num, td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  td.var-pos { color: var(--amber); font-weight: 700; }
+  td.var-neg { color: var(--crimson); font-weight: 700; }
+  td.var-zero { color: var(--muted); }
+  tfoot td {
+    background: #F9FAFB;
+    font-weight: 700;
+    border-top: 2px solid var(--border);
+    border-bottom: none;
+    color: var(--slate);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .matched { background: var(--emerald-bg); color: var(--emerald); }
+  .variance { background: var(--amber-bg); color: var(--amber); }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: var(--snow); }
+    .kpi-card, .card { box-shadow: none; border: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">HTML Report</div>
+    <h1>{{REPORT_TITLE}}</h1>
+    <div class="meta">{{ROW_COUNT}} records &middot; {{COLUMN_COUNT}} columns &middot; Generated {{GENERATED_AT}}</div>
+  </div>
+</header>
+<main>
+  <section id="summaryCards" class="kpi-grid" aria-label="Report summary"></section>
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Control Detail</h2>
+      <span class="card-note" id="tableSummary"></span>
+    </div>
+    <div class="table-wrap" id="tableContainer"></div>
+  </section>
+</main>
+<script>
+const REPORT_DATA = {{JSON_DATA}};
+(function () {
+  const summaryEl = document.getElementById('summaryCards');
+  const container = document.getElementById('tableContainer');
+  const tableSummary = document.getElementById('tableSummary');
+
+  if (!Array.isArray(REPORT_DATA) || REPORT_DATA.length === 0) {
+    summaryEl.style.display = 'none';
+    container.textContent = 'No records in dataset.';
+    return;
+  }
+
+  const cols = Object.keys(REPORT_DATA[0]);
+  const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const formatLabel = c => c.replace(/_/g, ' ');
+  const fmtNum = (n, decimals = 2) =>
+    Number(n).toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  const fmtSigned = (n, decimals = 2) => (n > 0 ? '+' : '') + fmtNum(n, decimals);
+
+  const numericCols = new Set(
+    cols.filter(c => {
+      const vals = REPORT_DATA.map(r => r[c]).filter(v => v !== null && v !== undefined && v !== '');
+      return vals.length > 0 && vals.every(v => typeof v === 'number' && Number.isFinite(v));
+    })
+  );
+
+  const sumCol = col => REPORT_DATA.reduce((acc, r) => acc + (typeof r[col] === 'number' ? r[col] : 0), 0);
+  const cards = [];
+
+  if (numericCols.has('Booked_Amount')) {
+    const totalBooked = sumCol('Booked_Amount');
+    const regions = new Set(REPORT_DATA.map(r => r.Region).filter(Boolean)).size;
+    cards.push({
+      label: 'Total Booked',
+      value: fmtNum(totalBooked),
+      sub: regions > 0 ? `${REPORT_DATA.length} entities across ${regions} regions` : `${REPORT_DATA.length} records`,
+      accent: ''
+    });
+  } else {
+    cards.push({
+      label: 'Total Records',
+      value: REPORT_DATA.length.toLocaleString('en-GB'),
+      sub: `${cols.length} columns`,
+      accent: ''
+    });
+  }
+
+  if (numericCols.has('Variance')) {
+    const netVar = sumCol('Variance');
+    const absVar = REPORT_DATA.reduce((acc, r) => acc + Math.abs(typeof r.Variance === 'number' ? r.Variance : 0), 0);
+    cards.push({
+      label: 'Net Variance',
+      value: fmtSigned(netVar),
+      sub: `Gross absolute variance: ${fmtNum(absVar)}`,
+      accent: netVar === 0 ? 'accent-emerald' : 'accent-amber',
+      valueClass: netVar === 0 ? 'positive' : 'warning'
+    });
+  }
+
+  if (cols.includes('Status')) {
+    const matchedCount = REPORT_DATA.filter(r => String(r.Status).toLowerCase() === 'matched').length;
+    const openCount = REPORT_DATA.length - matchedCount;
+    const matchPct = (matchedCount / REPORT_DATA.length) * 100;
+    cards.push({
+      label: 'Match Rate',
+      value: `${matchPct.toFixed(1)}%`,
+      sub: `${matchedCount} of ${REPORT_DATA.length} controls matched`,
+      accent: 'accent-emerald',
+      valueClass: 'positive'
+    });
+    cards.push({
+      label: 'Open Variances',
+      value: openCount.toLocaleString('en-GB'),
+      sub: openCount === 0 ? 'All items reconciled' : 'Items requiring review',
+      accent: openCount === 0 ? 'accent-emerald' : 'accent-amber',
+      valueClass: openCount === 0 ? 'positive' : 'warning'
+    });
+  }
+
+  summaryEl.innerHTML = cards
+    .map(
+      card =>
+        `<div class="kpi-card ${card.accent}">` +
+        `<div class="kpi-label">${esc(card.label)}</div>` +
+        `<div class="kpi-value ${card.valueClass || ''}">${esc(card.value)}</div>` +
+        `<div class="kpi-sub">${esc(card.sub)}</div>` +
+        `</div>`
+    )
+    .join('');
+
+  tableSummary.textContent = `${REPORT_DATA.length.toLocaleString('en-GB')} rows`;
+
+  let html = '<table><thead><tr>' +
+    cols.map(c => `<th${numericCols.has(c) ? ' class="num"' : ''}>${esc(formatLabel(c))}</th>`).join('') +
+    '</tr></thead><tbody>';
+
+  for (const row of REPORT_DATA) {
+    html += '<tr>' + cols.map(c => {
+      const val = row[c];
+      if (c === 'Status') {
+        const cls = String(val).toLowerCase() === 'matched' ? 'matched' : 'variance';
+        return `<td><span class="badge ${cls}">${esc(val)}</span></td>`;
+      }
+      if (numericCols.has(c)) {
+        const classes = ['num'];
+        if (c === 'Variance') {
+          classes.push(val > 0 ? 'var-pos' : val < 0 ? 'var-neg' : 'var-zero');
+        }
+        const formatted = c === 'Variance' && val !== 0 ? fmtSigned(val) : fmtNum(val);
+        return `<td class="${classes.join(' ')}">${esc(formatted)}</td>`;
+      }
+      return `<td>${esc(val)}</td>`;
+    }).join('') + '</tr>';
+  }
+  html += '</tbody>';
+
+  if (numericCols.size > 0) {
+    html += '<tfoot><tr>' + cols.map((c, idx) => {
+      if (idx === 0) return '<td>Total</td>';
+      if (numericCols.has(c)) {
+        const total = sumCol(c);
+        const formatted = c === 'Variance' && total !== 0 ? fmtSigned(total) : fmtNum(total);
+        return `<td class="num">${esc(formatted)}</td>`;
+      }
+      return '<td></td>';
+    }).join('') + '</tr></tfoot>';
+  }
+
+  html += '</table>';
+  container.innerHTML = html;
+})();
+</script>
+</body>
+</html>
