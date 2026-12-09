@@ -23,15 +23,13 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up uv and managed Python 3.13
-        uses: astral-sh/setup-uv@v5
-        with:
-          python-version: "3.13"
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -39,7 +37,8 @@ jobs:
 
       - name: Create virtual environment and install Python dependencies
         run: |
-          uv venv .venv --python 3.13 --python-preference only-managed --seed
+          $PSNativeCommandUseErrorActionPreference = $true
+          uv venv .venv --clear --python 3.13 --managed-python --seed
           uv pip install --python .\.venv\Scripts\python.exe ayx-python-sdk==2.6.1 ayx-plugin-cli==1.4.0 click==8.1.7 pytest
           uv pip install --python .\.venv\Scripts\python.exe -r backend/requirements-thirdparty.txt
           uv pip install --python .\.venv\Scripts\python.exe -e backend
@@ -60,7 +59,7 @@ jobs:
           "YXI_PATH=$($yxi.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Upload YXI workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: HTMLReport-yxi
           path: "*.yxi"
